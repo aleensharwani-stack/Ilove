@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>سؤال مهم ❤️</title>
+<style>
+body {
+  text-align: center;
+  font-family: Arial;
+  margin-top: 100px;
+  background: linear-gradient(135deg, #ffe6f0, #ffd6eb);
+  overflow: hidden;
+}
+
+h1 {
+  font-size: 40px;
+}
+
+button {
+  padding: 12px 25px;
+  font-size: 20px;
+  margin: 15px;
+  cursor: pointer;
+  border-radius: 12px;
+  border: none;
+  transition: 0.3s;
+}
+
+#yes {
+  background-color: #ff4da6;
+  color: white;
+}
+
+#no {
+  background-color: #888;
+  color: white;
+  position: absolute;
+}
+
+.heart {
+  position: fixed;
+  font-size: 24px;
+  animation: floatUp 3s linear infinite;
+}
+
+@keyframes floatUp {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-600px) scale(1.5);
+    opacity: 0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<h1 id="question">هل تحبني؟ ❤️</h1>
+
+<button id="yes" onclick="love()">Yes</button>
+<button id="no" onclick="moveButton()">No</button>
+
+<script>
+function love() {
+  document.getElementById("question").innerHTML = "وأنا أحبك ❤️";
+  document.getElementById("yes").style.display = "none";
+  document.getElementById("no").style.display = "none";
+  createHearts();
+}
+
+function moveButton() {
+  var button = document.getElementById("no");
+  var x = Math.random() * (window.innerWidth - 100);
+  var y = Math.random() * (window.innerHeight - 100);
+  button.style.left = x + "px";
+  button.style.top = y + "px";
+}
+
+function createHearts() {
+  setInterval(function() {
+    var heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * window.innerWidth + "px";
+    heart.style.top = window.innerHeight + "px";
+    document.body.appendChild(heart);
+
+    setTimeout(function() {
+      heart.remove();
+    }, 3000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
